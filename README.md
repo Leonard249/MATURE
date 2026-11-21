@@ -1,13 +1,33 @@
 # MATURE
 
-Money Auditing Transaction Understanding Runtime Engine
+**M**oney **A**uditing **T**ransaction **U**nderstanding **R**untime **E**ngine
 
-## How to run
+## How to Run
 
-### for backend
+### Backend
 
-`uv run uvicorn src.main:app --reload`
+```bash
+uv run uvicorn src.main:app --reload
+```
 
-### for frontend
+### Frontend
 
-`pnpm dev`
+```bash
+pnpm dev
+```
+
+### Database (SQLite)
+
+Run from the **backend** folder:
+
+```bash
+sqlite3 database.db
+```
+
+Useful commands inside the SQLite shell:
+
+| Command   | Description      |
+| --------- | ---------------- |
+| `.tables` | List all tables  |
+| `.schema` | Show full schema |
+| `.quit`   | Exit the shell   |
