@@ -1,7 +1,7 @@
 import outlines
 import mlx_lm
 from datetime import datetime
-from .models import ExtractionPayload
+from .schema import ExtractionPayload
 
 MODEL_ID = "mlx-community/Qwen3-8B-4bit-DWQ-053125"
 

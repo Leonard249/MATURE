@@ -6,11 +6,11 @@ from collections import defaultdict
 from typing import List
 from datetime import datetime
 import calendar
-from pydantic import BaseModel
+# from pydantic import BaseModel
 
-from .models import (
+from .schema import (
     create_db_and_tables, get_session, 
-    Transaction, TransactionBase, ExtractionPayload
+    Transaction, TransactionBase, ExtractionPayload, TextRequest
 )
 from .llm import extract_transactions_from_text
 
@@ -19,9 +19,9 @@ app = FastAPI(title="M.A.T.U.R.E Financial API")
 # Allow frontend React app to communicate with this backend
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"], # In prod must restrict to localhost:5173
+    allow_origins=["*"], # prod then restrict to localhost:5173
     allow_credentials=True,
-    allow_methods=["*"],
+    allow_methods=["*"], 
     allow_headers=["*"],
 )
 
@@ -30,9 +30,6 @@ COLORS = ['#f59e0b', '#3b82f6', '#ec4899', '#06b6d4', '#8b5cf6', '#ef4444', '#10
 @app.on_event("startup")
 def on_startup():
     create_db_and_tables()
-
-class TextRequest(BaseModel):
-    text: str
 
 # LLM Extraction Route
 @app.post("/api/extract", response_model=ExtractionPayload)
@@ -82,7 +79,7 @@ def get_dashboard_analytics(year: int, month: str, session: Session = Depends(ge
     
     trend_data = {abbr: {"month": abbr, "cash_in": 0.0, "cash_out": 0.0} for abbr in calendar.month_abbr[1:]}
     
-    # --- NEW DATA STRUCTURES ---
+    # new Data strucs
     target_month_txns = []
     dow_totals = {i: 0.0 for i in range(7)}
     dow_counts = {i: set() for i in range(7)}

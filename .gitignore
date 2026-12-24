@@ -4,3 +4,5 @@ backend/.python-version
 backend/src/__pycache__
 
 test.json
+
+.vscode

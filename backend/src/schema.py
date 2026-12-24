@@ -1,6 +1,7 @@
 from enum import Enum
 from datetime import datetime, timezone
 from typing import Optional, List
+from pydantic import BaseModel
 from sqlmodel import SQLModel, Field, create_engine, Session
 
 # ENUMS 
@@ -11,7 +12,7 @@ class TransactionType(str, Enum):
 class Category(str, Enum):
     SALARY = "Salary & Wages"
     GROCERIES = "Groceries"
-    DINING = "Dining & Food"
+    DINING = "Dining & Food" 
     TRANSPORT = "Transportation"
     UTILITIES = "Utilities & Bills"
     ENTERTAINMENT = "Entertainment"
@@ -35,6 +36,10 @@ class Transaction(TransactionBase, table=True):
 
 class ExtractionPayload(SQLModel):
     transactions: List[TransactionBase]
+
+# for textual extraction in 
+class TextRequest(BaseModel):
+    text: str
 
 # DATABASE ENGINE 
 sqlite_file_name = "database.db"
