@@ -1,8 +1,10 @@
 backend/.venv
-backend/database.db
+backend/data/database.db
 backend/.python-version
 backend/src/__pycache__
+backend/src/extra
 
 test.json
+image.png
 
 .vscode

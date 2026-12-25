@@ -6,10 +6,16 @@ readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "fastapi>=0.143.3",
+    "httpx>=0.29.0",
+    "pydantic>=2.14.1",
+    "sqlmodel>=0.0.48",
+    "torch>=2.16.0",
+    "uvicorn>=0.54.0",
+]
+
+[project.optional-dependencies]
+ml = [
     "mlx>=0.32.4",
     "mlx-lm>=0.32.2",
     "outlines>=1.3.3",
-    "pydantic>=2.14.1",
-    "sqlmodel>=0.0.48",
-    "uvicorn>=0.54.0",
 ]

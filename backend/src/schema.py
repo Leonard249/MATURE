@@ -1,5 +1,7 @@
+import os
 from enum import Enum
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Optional, List
 from pydantic import BaseModel
 from sqlmodel import SQLModel, Field, create_engine, Session
@@ -42,8 +44,12 @@ class TextRequest(BaseModel):
     text: str
 
 # DATABASE ENGINE 
-sqlite_file_name = "database.db"
-sqlite_url = f"sqlite:///{sqlite_file_name}"
+BASE_DIR = Path(__file__).resolve().parent.parent  # backend/ locally, /app in Docker
+DATA_DIR = BASE_DIR / "data"
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+
+sqlite_file_path = DATA_DIR / "database.db"
+sqlite_url = f"sqlite:///{sqlite_file_path}"
 connect_args = {"check_same_thread": False}
 engine = create_engine(sqlite_url, connect_args=connect_args)
 

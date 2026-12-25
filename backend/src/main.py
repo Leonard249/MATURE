@@ -3,9 +3,11 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from sqlmodel import Session, select, func, delete
 from collections import defaultdict
+from contextlib import asynccontextmanager
 from typing import List
 from datetime import datetime
 import calendar
+import httpx
 # from pydantic import BaseModel
 
 from .schema import (
@@ -14,7 +16,11 @@ from .schema import (
 )
 from .llm import extract_transactions_from_text
 
-app = FastAPI(title="M.A.T.U.R.E Financial API")
+@asynccontextmanager 
+async def lifespan(app: FastAPI):
+    create_db_and_tables(); yield
+
+app = FastAPI(title="M.A.T.U.R.E Financial API", lifespan=lifespan)
 
 # Allow frontend React app to communicate with this backend
 app.add_middleware(
@@ -27,20 +33,22 @@ app.add_middleware(
 
 COLORS = ['#f59e0b', '#3b82f6', '#ec4899', '#06b6d4', '#8b5cf6', '#ef4444', '#10b981']
 
-@app.on_event("startup")
-def on_startup():
-    create_db_and_tables()
-
 # LLM Extraction Route
 @app.post("/api/extract", response_model=ExtractionPayload)
 def extract_data(payload: TextRequest):
-    if not payload.text.strip():
-        raise HTTPException(status_code=400, detail="Text cannot be empty.")
     try:
         result = extract_transactions_from_text(payload.text)
         return result
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    except httpx.RequestError as exc:
+        raise HTTPException(
+            status_code=503, 
+            detail=f'macOS inference worker unreachable: {exc}'
+        )
+    except httpx.HTTPStatusError as exc:
+        raise HTTPException(
+            status_code=502, 
+            detail=f'inference worker error: {exc.response.text}'
+        ) from exc
 
 # Commit to Database Route
 @app.post("/api/transactions", response_model=dict)

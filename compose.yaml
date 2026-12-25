@@ -1,0 +1,22 @@
+name: mature
+
+services:
+  backend:
+    image: mature-backend:latest
+    build: ./backend
+    container_name: mature-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/data:/app/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  frontend:
+    image: mature-frontend:latest
+    build: ./frontend
+    container_name: mature-frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
